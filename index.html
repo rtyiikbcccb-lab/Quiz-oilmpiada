@@ -1,0 +1,176 @@
+ <!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Super Olimpiada Quiz Pro</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="game-wrapper">
+        
+        <!-- BOSH MENYU -->
+        <div id="mainMenu" class="screen">
+            <header class="menu-hero">
+                <span class="eyebrow"><span class="eyebrow-mark">Q</span> Bilim sinovi</span>
+                <h1>Super Olimpiada Quiz</h1>
+                <p>Fanlarni tanlang, bilimingizni sinang va shaxsiy rekordingizni yangilang.</p>
+            </header>
+            
+            <details class="janatube-box">
+                <summary class="janatube-header">
+                    <span class="logo-text">🎵 JanaMusic Player</span>
+                    <span class="live-badge">YOUTUBE</span>
+                </summary>
+                <div class="audio-player-box">
+                    <div class="youtube-player">
+                        <iframe
+                            id="youtubePlayer"
+                            src="https://www.youtube.com/embed/ExCBgT4ip1E?list=RDExCBgT4ip1E&enablejsapi=1&autoplay=0"
+                            title="YouTube musiqa pleyeri"
+                            allow="autoplay; encrypted-media; picture-in-picture"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <div class="youtube-search">
+                        <input id="songSearchInput" type="search" placeholder="Qo'shiq nomini qidiring..." aria-label="YouTube'dan qo'shiq qidirish">
+                        <button id="songSearchBtn" class="small-btn" type="button">Qidirish</button>
+                    </div>
+                    <div class="youtube-controls">
+                        <button id="nextSongBtn" class="small-btn" type="button">Keyingi qo'shiq</button>
+                        <a class="youtube-playlist-link" href="https://www.youtube.com/" target="_blank" rel="noopener">
+                            YouTube'ni ochish
+                        </a>
+                    </div>
+                </div>
+            </details>
+
+            <div class="insta-box">
+                <p>Savol yoki taklifingiz bormi? Biz bilan bog'laning.</p>
+                <a href="https://instagram.com/ismmv.uzb" target="_blank" rel="noopener noreferrer" class="insta-btn">
+                    📸 @ismmv.uzb
+                </a>
+            </div>
+
+            <div class="menu-buttons">
+                <button id="startMenuBtn" class="action-btn">O'yinni boshlash</button>
+                <button id="adminLoginBtn" class="action-btn secondary">⚙️ Admin Panel</button>
+                <button id="exitGameBtn" class="action-btn danger">Chiqish</button>
+            </div>
+        </div>
+
+        <!-- FAN TANLASH EKRANI -->
+        <div id="categoryScreen" class="screen" style="display: none;">
+            <div class="screen-top">
+                <button class="back-btn" id="backToMenuBtn">⬅️ Menyu</button>
+                <h2>Fanlar ro'yxati (25 tadan savol)</h2>
+            </div>
+            <div id="categoryGrid" class="category-grid"></div>
+        </div>
+
+        <!-- O'YIN EKRANI -->
+        <div id="quizScreen" class="screen" style="display: none;">
+            <div class="quiz-header">
+                <span id="categoryTitle" class="badge">Fan</span>
+                <span id="timerBox" class="timer-badge">⏳ 15:00</span>
+                <span id="questionCounter">1 / 25</span>
+            </div>
+            
+            <div class="progress-bar-container">
+                <div id="progressBar" class="progress-bar"></div>
+            </div>
+
+            <h2 id="questionText" class="question">Savol matni</h2>
+
+            <div id="answersContainer" class="answers-grid"></div>
+
+            <div class="quiz-footer-btns">
+                <button id="quitToMenuBtn" class="action-btn danger small">Asosiy menyu</button>
+                <button id="nextBtn" class="action-btn" style="display: none;">Keyingi savol</button>
+            </div>
+        </div>
+
+        <!-- NATIJA EKRANI -->
+        <div id="resultScreen" class="screen" style="display: none;">
+            <h2>O'yin yakunlandi! 🎯</h2>
+            <p class="result-score">Natijangiz: <strong id="finalScore">0</strong> / <strong id="totalQuestions">25</strong></p>
+            <p class="best-score-text">🏆 Shaxsiy rekord: <span id="bestScore">0</span></p>
+            <p id="resultComment" class="comment">Natija</p>
+            <div class="result-btns">
+                <button id="retryBtn" class="action-btn">Qayta o'ynash</button>
+                <button id="homeBtn" class="action-btn secondary">Bosh menyu</button>
+            </div>
+        </div>
+
+        <!-- CHIQISH EKRANI -->
+        <div id="exitScreen" class="screen" style="display: none;">
+            <h2>O'yindan chiqdingiz 👋</h2>
+            <p>O'yinni o'ynaganingiz uchun rahmat!</p>
+            <button id="reenterBtn" class="action-btn">Bosh menyuga qaytish</button>
+        </div>
+
+        <!-- ADMIN PANEL EKRANI -->
+        <div id="adminScreen" class="screen" style="display: none;">
+            <div class="screen-top">
+                <button class="back-btn" id="adminBackBtn">⬅️ Menyu</button>
+                <h2>⚙️ Admin Panel</h2>
+            </div>
+            
+            <div class="admin-form">
+                <h3>Yangi Savol Qo'shish</h3>
+                
+                <label for="adminCategorySelect">Fanni tanlang:</label>
+                <select id="adminCategorySelect" class="admin-input"></select>
+
+                <label for="adminQuestionInput">Savol matni:</label>
+                <input type="text" id="adminQuestionInput" class="admin-input" placeholder="Savol matnini kiriting...">
+
+                <label for="adminAns0">To'g'ri javob va variantlar:</label>
+                <input type="text" id="adminAns0" class="admin-input" placeholder="To'g'ri javob">
+                <input type="text" id="adminAns1" class="admin-input" placeholder="B variant">
+                <input type="text" id="adminAns2" class="admin-input" placeholder="C variant">
+                <input type="text" id="adminAns3" class="admin-input" placeholder="D variant">
+
+                <div style="display: flex; gap: 10px; margin-top: 5px;">
+                    <button id="saveQuestionBtn" class="action-btn">➕ Saqlash</button>
+                    <button id="resetDataBtn" class="action-btn danger">🔄 Asliga qaytarish</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- PAROL MODALI -->
+    <div id="passwordModal" class="modal-overlay" style="display: none;">
+        <div class="modal-card">
+            <div class="modal-icon">🔒</div>
+            <h3>Admin Kirish</h3>
+            <p>Admin paneliga kirish uchun parolni kiriting.</p>
+            
+            <input type="password" id="adminPasswordInput" class="admin-input" placeholder="Parol..." autofocus>
+            <div id="modalError" class="modal-error" style="display: none;">❌ Noto'g'ri parol!</div>
+
+            <div class="modal-btns">
+                <button id="submitPasswordBtn" class="action-btn">Kirish</button>
+                <button id="closeModalBtn" class="action-btn danger">Yopish</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CHIROYLI XABAR MODALI (Alert/Confirm o'rniga) -->
+    <div id="customModal" class="modal-overlay" style="display: none;">
+        <div class="modal-card">
+            <div id="modalIcon" class="modal-icon">🔔</div>
+            <h3 id="modalTitle">Diqqat</h3>
+            <p id="modalMessage">Xabar matni...</p>
+            <div id="modalButtons" class="modal-btns">
+                <button id="modalOkBtn" class="action-btn">Tushunarli</button>
+                <button id="modalCancelBtn" class="action-btn danger" style="display: none;">Bekor qilish</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
